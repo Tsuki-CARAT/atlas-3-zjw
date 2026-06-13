@@ -1,0 +1,29 @@
+{
+    "binFileName":"te_transpose_037ca72165b55dd7ec9211b595219833a143967fa098db0d6af11d843c438109_1",
+    "binFileSuffix":".o",
+    "blockDim":1,
+    "coreType":"VectorCore",
+    "deterministic":"ignore",
+    "kernelName":"te_transpose_037ca72165b55dd7ec9211b595219833a143967fa098db0d6af11d843c438109_1__kernel0",
+    "magic":"RT_DEV_BINARY_MAGIC_ELF_AIVEC",
+    "memoryStamping":[
+        -1
+    ],
+    "opParaSize":16384,
+    "parameters":[
+        null,
+        null,
+        null,
+        null
+    ],
+    "sha256":"fccaf206e1dcf19d1a3a74839cc1715d103ef20dee390be7d14328cf30c143de",
+    "workspace":{
+        "num":1,
+        "size":[
+            16
+        ],
+        "type":[
+            0
+        ]
+    }
+}

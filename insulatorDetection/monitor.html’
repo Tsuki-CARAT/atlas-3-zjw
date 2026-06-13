@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电力绝缘子在线检测系统</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+:root{--void:#03050a;--panel:#0a1520;--card:#0d1b2b;--border:#163248;--border2:#1e3f5e;--glow:#00d4ff;--green:#00ff7f;--amber:#ffaa00;--red:#ff3366;--text:#b0cce8;--dim:#355570;--white:#e0f0ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--void);color:var(--text);font-family:'Noto Sans SC',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,180,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,255,.025) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 100% 100% at 50% 0%,black 40%,transparent 100%);}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,200,255,.007) 3px,rgba(0,200,255,.007) 4px);}
+header{position:sticky;top:0;z-index:200;background:rgba(6,12,20,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);}
+.hd{display:flex;align-items:center;max-width:1400px;margin:0 auto;padding:14px 40px;gap:20px;}
+.logo{width:42px;height:42px;border:1.5px solid var(--glow);border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(0,212,255,.05);font-family:'Orbitron',sans-serif;font-size:11px;color:var(--glow);font-weight:700;flex-shrink:0;}
+.brand h1{font-size:17px;font-weight:700;color:var(--white);letter-spacing:2px;}
+.brand p{font-size:11px;color:var(--dim);letter-spacing:1.5px;margin-top:2px;font-family:'Orbitron',sans-serif;}
+.sep{width:1px;height:40px;background:var(--border);margin:0 16px;}
+.kpis{display:flex;gap:0;}
+.kpi{padding:0 22px;border-right:1px solid var(--border);}
+.kpi:last-child{border-right:none;}
+.kv{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;color:var(--glow);line-height:1;}
+.kv.g{color:var(--green);}.kv.a{color:var(--amber);}
+.kl{font-size:10px;color:var(--dim);margin-top:3px;letter-spacing:1px;}
+.online{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--green);letter-spacing:1.5px;font-family:'Orbitron',sans-serif;padding:6px 14px;border:1px solid rgba(0,255,127,.25);border-radius:20px;background:rgba(0,255,127,.05);}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+main{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:32px 40px 60px;}
+.layout{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start;}
+.img-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.img-panel-head{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.panel-title{font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
+.live-badge{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--red);font-family:'Orbitron',sans-serif;letter-spacing:1px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1s ease-in-out infinite;}
+.img-box{position:relative;background:#050a12;min-height:420px;display:flex;align-items:center;justify-content:center;}
+.img-box img{max-width:100%;max-height:520px;object-fit:contain;display:block;}
+.img-placeholder{text-align:center;color:var(--dim);}
+.img-placeholder svg{margin-bottom:16px;opacity:.3;}
+.img-placeholder p{font-size:14px;letter-spacing:1px;}
+.corner-info{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;}
+.corner-tag{font-family:'Orbitron',sans-serif;font-size:10px;padding:3px 8px;border-radius:3px;background:rgba(0,0,0,.7);border:1px solid var(--border2);letter-spacing:1px;}
+.corner-tag.fps{color:var(--green);}.corner-tag.cnt{color:var(--amber);}.corner-tag.time{color:var(--dim);}
+.img-panel-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.upload-btn{padding:9px 20px;background:linear-gradient(135deg,#0055ff,var(--glow));color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Noto Sans SC',sans-serif;letter-spacing:1px;transition:opacity .2s;}
+.upload-btn:hover{opacity:.85;}
+.sample-btn{padding:9px 20px;background:transparent;color:var(--glow);border:1px solid var(--glow);border-radius:6px;cursor:pointer;font-size:13px;font-family:'Noto Sans SC',sans-serif;letter-spacing:1px;transition:all .2s;}
+.sample-btn:hover{background:rgba(0,212,255,.08);}
+.auto-btn{padding:9px 20px;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:6px;cursor:pointer;font-size:13px;font-family:'Noto Sans SC',sans-serif;letter-spacing:1px;transition:all .2s;}
+.auto-btn.on{background:rgba(0,255,127,.1);}
+/* ── 置信度滑块 ── */
+.thresh-wrap{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.thresh-label{font-size:12px;color:var(--dim);white-space:nowrap;}
+.thresh-val{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--amber);min-width:36px;text-align:center;}
+input[type=range]{-webkit-appearance:none;width:120px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--amber) var(--p,25%),rgba(255,255,255,.1) var(--p,25%));outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--amber);border:2px solid #fff;box-shadow:0 0 6px rgba(255,170,0,.5);}
+#file-inp{display:none;}
+.side-panel{display:flex;flex-direction:column;gap:16px;}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.info-card-head{padding:12px 18px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;color:var(--white);letter-spacing:1px;display:flex;align-items:center;justify-content:space-between;}
+.info-card-body{padding:18px;}
+.det-list{display:flex;flex-direction:column;gap:10px;}
+.det-item{background:rgba(0,255,127,.05);border:1px solid rgba(0,255,127,.2);border-radius:6px;padding:10px 14px;}
+.det-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.det-label{font-size:13px;font-weight:700;color:var(--green);}
+.det-conf{font-family:'Orbitron',sans-serif;font-size:12px;color:var(--green);}
+.det-box{font-size:11px;color:var(--dim);font-family:'Orbitron',sans-serif;}
+.conf-bar-wrap{height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:6px;overflow:hidden;}
+.conf-bar-fill{height:100%;background:linear-gradient(90deg,#004d20,var(--green));border-radius:2px;}
+.no-det{text-align:center;padding:24px 0;color:var(--dim);font-size:13px;letter-spacing:1px;}
+.history-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;}
+.hist-item{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:6px;background:rgba(255,255,255,.02);border:1px solid var(--border);cursor:pointer;transition:border-color .2s;}
+.hist-item:hover{border-color:var(--glow);}
+.hist-thumb{width:52px;height:36px;border-radius:3px;overflow:hidden;flex-shrink:0;background:#050a12;}
+.hist-thumb img{width:100%;height:100%;object-fit:cover;}
+.hist-info{flex:1;min-width:0;}
+.hist-name{font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hist-meta{font-size:11px;color:var(--dim);margin-top:2px;font-family:'Orbitron',sans-serif;}
+.hist-cnt{font-size:11px;font-family:'Orbitron',sans-serif;flex-shrink:0;}
+.hist-cnt.pos{color:var(--green);}.hist-cnt.neg{color:var(--dim);}
+/* CSV导出按钮 */
+.export-btn{padding:5px 14px;background:transparent;color:var(--glow);border:1px solid var(--glow);border-radius:4px;cursor:pointer;font-size:11px;font-family:'Noto Sans SC',sans-serif;letter-spacing:1px;transition:all .2s;}
+.export-btn:hover{background:rgba(0,212,255,.08);}
+.sys-rows{display:flex;flex-direction:column;gap:8px;}
+.sys-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.sys-row:last-child{border-bottom:none;}
+.sys-key{font-size:12px;color:var(--dim);}
+.sys-val{font-family:'Orbitron',sans-serif;font-size:12px;color:var(--glow);}
+.sys-val.g{color:var(--green);}.sys-val.a{color:var(--amber);}
+.loading-overlay{position:absolute;inset:0;background:rgba(3,5,10,.8);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:10;}
+.loading-overlay.show{display:flex;}
+.spinner{width:40px;height:40px;border:2px solid var(--border2);border-top-color:var(--glow);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:var(--glow);letter-spacing:2px;font-family:'Orbitron',sans-serif;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">AI</div>
+    <div class="brand">
+      <h1>电力绝缘子在线检测系统</h1>
+      <p>ATLAS 200I DK A2 · REAL-TIME DETECTION</p>
+    </div>
+    <div class="sep"></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kv" id="kv-total">0</div><div class="kl">累计检测</div></div>
+      <div class="kpi"><div class="kv g" id="kv-found">0</div><div class="kl">发现目标</div></div>
+      <div class="kpi"><div class="kv a" id="kv-fps">—</div><div class="kl">推理帧率</div></div>
+    </div>
+    <div class="online"><div class="dot"></div>系统在线</div>
+  </div>
+</header>
+<main>
+  <div class="layout">
+    <div>
+      <div class="img-panel">
+        <div class="img-panel-head">
+          <div class="panel-title">实时检测画面</div>
+          <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+        </div>
+        <div class="img-box" id="img-box">
+          <div class="img-placeholder" id="placeholder">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <p>上传图片或点击"抽取样本"开始检测</p>
+          </div>
+          <img id="result-img" src="" alt="" style="display:none">
+          <div class="corner-info" id="corner-info" style="display:none">
+            <div class="corner-tag fps" id="tag-fps">FPS: —</div>
+            <div class="corner-tag cnt" id="tag-cnt">目标: 0</div>
+            <div class="corner-tag time" id="tag-time">—</div>
+          </div>
+          <div class="loading-overlay" id="loading">
+            <div class="spinner"></div>
+            <div class="loading-text">NPU 推理中...</div>
+          </div>
+        </div>
+        <div class="img-panel-foot">
+          <button class="upload-btn" onclick="document.getElementById('file-inp').click()">上传图片</button>
+          <input type="file" id="file-inp" accept="image/*" onchange="uploadDetect(this)">
+          <button class="sample-btn" onclick="sampleDetect()">抽取样本</button>
+          <button class="auto-btn" id="auto-btn" onclick="toggleAuto()">自动轮播</button>
+          <div class="thresh-wrap">
+            <span class="thresh-label">置信度阈值</span>
+            <input type="range" id="thresh-slider" min="1" max="90" value="25"
+              oninput="updateThresh(this.value)" style="--p:25%">
+            <span class="thresh-val" id="thresh-val">0.25</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side-panel">
+      <div class="info-card">
+        <div class="info-card-head">
+          <span>检测结果</span>
+          <span id="det-count-badge" style="font-size:11px;color:var(--dim)">未检测</span>
+        </div>
+        <div class="info-card-body">
+          <div class="det-list" id="det-list"><div class="no-det">等待检测...</div></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head">
+          <span>检测历史</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="hist-count" style="font-size:11px;color:var(--dim)">0 条记录</span>
+            <button class="export-btn" onclick="exportCSV()">导出 CSV</button>
+          </div>
+        </div>
+        <div class="info-card-body" style="padding:12px;">
+          <div class="history-list" id="hist-list"><div class="no-det">暂无历史记录</div></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-head">系统状态</div>
+        <div class="info-card-body">
+          <div class="sys-rows">
+            <div class="sys-row"><span class="sys-key">部署平台</span><span class="sys-val" style="font-size:11px">Atlas 200I DK A2</span></div>
+            <div class="sys-row"><span class="sys-key">推理芯片</span><span class="sys-val" style="font-size:11px">Ascend 310B4</span></div>
+            <div class="sys-row"><span class="sys-key">检测模型</span><span class="sys-val" style="font-size:11px">YOLOv8n</span></div>
+            <div class="sys-row"><span class="sys-key">模型格式</span><span class="sys-val" style="font-size:11px">ONNX → .OM</span></div>
+            <div class="sys-row"><span class="sys-key">推理速度</span><span class="sys-val g" id="sys-fps">— FPS</span></div>
+            <div class="sys-row"><span class="sys-key">置信度阈值</span><span class="sys-val a" id="sys-thresh">0.25</span></div>
+            <div class="sys-row"><span class="sys-key">服务状态</span><span class="sys-val g">● 运行中</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+let totalCount=0, foundCount=0, history=[], autoTimer=null;
+let currentThresh = 0.25;
+
+function updateThresh(val) {
+  currentThresh = val/100;
+  const pct = val+'%';
+  document.getElementById('thresh-slider').style.setProperty('--p', pct);
+  document.getElementById('thresh-val').textContent = currentThresh.toFixed(2);
+  document.getElementById('sys-thresh').textContent = currentThresh.toFixed(2);
+}
+
+function showLoading(show){ document.getElementById('loading').classList.toggle('show',show); }
+
+function updateKPI(fps,dets){
+  totalCount++; if(dets>0) foundCount++;
+  document.getElementById('kv-total').textContent=totalCount;
+  document.getElementById('kv-found').textContent=foundCount;
+  document.getElementById('kv-fps').textContent=fps;
+  document.getElementById('sys-fps').textContent=fps+' FPS';
+}
+
+function showResult(data, filename){
+  document.getElementById('result-img').src=data.img;
+  document.getElementById('result-img').style.display='block';
+  document.getElementById('placeholder').style.display='none';
+  document.getElementById('corner-info').style.display='flex';
+  document.getElementById('tag-fps').textContent='FPS: '+data.fps;
+  document.getElementById('tag-cnt').textContent='目标: '+data.count;
+  document.getElementById('tag-time').textContent=new Date().toLocaleTimeString('zh-CN');
+  updateKPI(data.fps, data.count);
+  const badge=document.getElementById('det-count-badge');
+  const list=document.getElementById('det-list');
+  if(data.count===0){
+    badge.textContent='未发现目标'; badge.style.color='var(--dim)';
+    list.innerHTML='<div class="no-det">本张图片未检测到绝缘子目标</div>';
+  } else {
+    badge.textContent=`发现 ${data.count} 个目标`; badge.style.color='var(--green)';
+    list.innerHTML=data.detections.map((d,i)=>`
+      <div class="det-item">
+        <div class="det-item-top">
+          <span class="det-label">绝缘子 #${i+1}</span>
+          <span class="det-conf">${d.score.toFixed(4)}</span>
+        </div>
+        <div class="det-box">坐标: [${d.box.join(', ')}]</div>
+        <div class="conf-bar-wrap"><div class="conf-bar-fill" style="width:${Math.round(d.score*100)}%"></div></div>
+      </div>`).join('');
+  }
+  history.unshift({img:data.img,name:filename||'样本图片',count:data.count,fps:data.fps,
+    conf:data.detections.length>0?data.detections[0].score:0,
+    time:new Date().toLocaleTimeString('zh-CN'),
+    datetime:new Date().toLocaleString('zh-CN'),
+    thresh:currentThresh.toFixed(2)});
+  if(history.length>50) history.pop();
+  renderHistory();
+}
+
+function renderHistory(){
+  document.getElementById('hist-count').textContent=history.length+' 条记录';
+  document.getElementById('hist-list').innerHTML=history.map((h,i)=>`
+    <div class="hist-item" onclick="viewHistory(${i})">
+      <div class="hist-thumb"><img src="${h.img}" alt=""></div>
+      <div class="hist-info">
+        <div class="hist-name">${h.name}</div>
+        <div class="hist-meta">${h.time} · ${h.fps} FPS</div>
+      </div>
+      <div class="hist-cnt ${h.count>0?'pos':'neg'}">${h.count>0?h.count+'个':'未检测'}</div>
+    </div>`).join('');
+}
+
+function viewHistory(i){
+  document.getElementById('result-img').src=history[i].img;
+  document.getElementById('result-img').style.display='block';
+  document.getElementById('placeholder').style.display='none';
+}
+
+function exportCSV(){
+  if(history.length===0){alert('暂无检测记录');return;}
+  const header='序号,文件名,检测时间,发现目标数,最高置信度,推理帧率(FPS),置信度阈值\n';
+  const rows=history.map((h,i)=>
+    `${i+1},"${h.name}","${h.datetime}",${h.count},${h.conf.toFixed(4)},${h.fps},${h.thresh}`
+  ).join('\n');
+  const blob=new Blob(['\uFEFF'+header+rows],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='检测历史_'+new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')+'.csv';
+  a.click();
+}
+
+async function sampleDetect(){
+  showLoading(true);
+  try{
+    const res=await fetch('/detect_sample?thresh='+currentThresh);
+    const data=await res.json();
+    showResult(data,data.filename||'样本图片');
+  }catch(e){alert('请求失败，请确认开发板服务正在运行');}
+  finally{showLoading(false);}
+}
+
+async function uploadDetect(inp){
+  if(!inp.files[0]) return;
+  const fd=new FormData();
+  fd.append('image',inp.files[0]);
+  showLoading(true);
+  try{
+    const res=await fetch('/detect?thresh='+currentThresh,{method:'POST',body:fd});
+    const data=await res.json();
+    showResult(data,inp.files[0].name);
+  }catch(e){alert('请求失败，请确认开发板服务正在运行');}
+  finally{showLoading(false); inp.value='';}
+}
+
+function toggleAuto(){
+  const btn=document.getElementById('auto-btn');
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;btn.classList.remove('on');btn.textContent='自动轮播';}
+  else{btn.classList.add('on');btn.textContent='停止轮播';sampleDetect();autoTimer=setInterval(sampleDetect,3000);}
+}
+</script>
+</body>
+</html>

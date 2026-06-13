@@ -1,0 +1,21 @@
+{
+    "KBHit":false,
+    "binFileName":"te_fused_op_add_add_muls_sub_a7a3b885c79f7eaf23dfc842d8ca1befbdfc19d56858f95a1adba4d028f8d5b5_0",
+    "binFileSuffix":".o",
+    "blockDim":1,
+    "coreType":"VectorCore",
+    "deterministic":"ignore",
+    "kernelName":"te_fused_op_add_add_muls_sub_a7a3b885c79f7eaf23dfc842d8ca1befbdfc19d56858f95a1adba4d028f8d5b5_0__kernel0",
+    "magic":"RT_DEV_BINARY_MAGIC_ELF_AIVEC",
+    "memoryStamping":[],
+    "opParaSize":0,
+    "parameters":[
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+    ],
+    "sha256":"0e1a0923e086fdc7ca21c499efca648ebb4a7e7b9fc7efb079032c80aa161ed4"
+}

@@ -1,0 +1,17 @@
+{
+    "KBHit":false,
+    "binFileName":"te_stridedsliced_36b472df1cd8807f3dd6799383c589cc5be7168387749a49b7f30098625a87b4_1",
+    "binFileSuffix":".o",
+    "blockDim":1,
+    "coreType":"VectorCore",
+    "deterministic":"ignore",
+    "kernelName":"te_stridedsliced_36b472df1cd8807f3dd6799383c589cc5be7168387749a49b7f30098625a87b4_1__kernel0",
+    "magic":"RT_DEV_BINARY_MAGIC_ELF_AIVEC",
+    "memoryStamping":[],
+    "opParaSize":0,
+    "parameters":[
+        null,
+        null
+    ],
+    "sha256":"680663e71c019c6650e663022010918926af74b33cd2d5601d1408de4b801d5a"
+}

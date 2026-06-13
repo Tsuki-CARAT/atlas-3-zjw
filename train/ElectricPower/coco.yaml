@@ -1,0 +1,14 @@
+data:
+  dataset_name: voc
+
+  train_set: ./electric/train.txt  
+  val_set: ./electric/val.txt  
+  test_set: ./electric/test.txt  
+
+  nc: 1
+
+  # class names
+  names: [ 'insulator' ]
+
+  train_transforms: []
+  test_transforms: []

@@ -1,0 +1,23 @@
+__BASE__: [
+  './yolov5n.yaml',
+]
+
+per_batch_size: 16 # 单卡batchsize，总的batchsize=per_batch_size * device_num
+img_size: 640 # image sizes
+weight: ./yolov5n.ckpt
+strict_load: False # 是否按严格加载ckpt内参数，默认True，若设成False，当分类数不一致，丢掉最后一层分类器的weight
+log_interval: 10 # 每log_interval次迭代打印一次loss结果
+
+data:
+  dataset_name: voc
+
+  train_set: ./electric/train.txt  
+  val_set: ./electric/val.txt  
+  test_set: ./electric/test.txt  
+  nc: 1 # 分类数
+  # class names
+  names: [ 'insulator' ] # 每一类的名字
+
+optimizer:
+  lr_init: 0.001  # initial learning rate
+  

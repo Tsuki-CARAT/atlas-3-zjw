@@ -1,0 +1,17 @@
+{
+    "KBHit":false,
+    "binFileName":"te_softmaxv2_3bf08887cb0f6c79a8eed90550a94d7309d8ace4f89bdf49028a8d6de220fc4e_1",
+    "binFileSuffix":".o",
+    "blockDim":1,
+    "coreType":"VectorCore",
+    "deterministic":"ignore",
+    "kernelName":"te_softmaxv2_3bf08887cb0f6c79a8eed90550a94d7309d8ace4f89bdf49028a8d6de220fc4e_1__kernel0",
+    "magic":"RT_DEV_BINARY_MAGIC_ELF_AIVEC",
+    "memoryStamping":[],
+    "opParaSize":0,
+    "parameters":[
+        null,
+        null
+    ],
+    "sha256":"d78a87b1149e845b04160270120186014db8ec61a83127c77b2615a6956973dc"
+}

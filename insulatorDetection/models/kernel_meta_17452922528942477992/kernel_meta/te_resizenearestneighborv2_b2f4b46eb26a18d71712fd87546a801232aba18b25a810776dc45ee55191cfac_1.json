@@ -1,0 +1,18 @@
+{
+    "binFileName":"te_resizenearestneighborv2_b2f4b46eb26a18d71712fd87546a801232aba18b25a810776dc45ee55191cfac_1",
+    "binFileSuffix":".o",
+    "blockDim":1,
+    "deterministic":"ignore",
+    "kernelName":"te_resizenearestneighborv2_b2f4b46eb26a18d71712fd87546a801232aba18b25a810776dc45ee55191cfac_1__kernel0",
+    "magic":"RT_DEV_BINARY_MAGIC_ELF",
+    "memoryStamping":[
+        -1
+    ],
+    "opParaSize":128,
+    "parameters":[
+        null,
+        null,
+        null
+    ],
+    "sha256":"a449b99c55f6f4062aca8a4ed5a3b16a3df432f134c7e097d6f15f3c7600dd16"
+}

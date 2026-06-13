@@ -1,0 +1,26 @@
+<annotation>
+	<folder>insulator</folder>
+	<filename>2895.jpg</filename>
+	<path>F:\机器视觉\电气数据集\电力巡检\Insulator\InsulatorDataSet-master\InsulatorDataSet-master\Normal_Insulators\insulator\2895.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1152</width>
+		<height>864</height>
+		<depth>3</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>insulator</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>388</xmin>
+			<ymin>411</ymin>
+			<xmax>460</xmax>
+			<ymax>457</ymax>
+		</bndbox>
+	</object>
+</annotation>
